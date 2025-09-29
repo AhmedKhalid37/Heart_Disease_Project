@@ -1,0 +1,37 @@
+# Ngrok Deployment Instructions
+
+This guide provides the necessary steps to deploy the Streamlit web application
+using Ngrok, making it publicly accessible over the internet.
+
+1.  **Install Ngrok**
+    If you don't have Ngrok installed, download it from the official website:
+    https://ngrok.com/download. Follow the platform-specific instructions to
+    install and set it up.
+
+2.  **Authenticate Your Ngrok Account**
+    After signing up for a free Ngrok account, you will receive an authentication
+    token. Use the following command in your terminal to connect Ngrok to your account:
+
+    `ngrok authtoken <YOUR_AUTH_TOKEN>`
+
+    Replace `<YOUR_AUTH_TOKEN>` with the token from your Ngrok dashboard.
+
+3.  **Run the Streamlit App**
+    Navigate to the project's `ui/` directory and start the Streamlit application
+    locally from your terminal:
+
+    `streamlit run app.py`
+
+    This will start the app, typically on `localhost:8501`.
+
+4.  **Create a Public Tunnel with Ngrok**
+    In a **new terminal window**, create a public tunnel to your local Streamlit port
+    (the default port is 8501).
+
+    `ngrok http 8501`
+
+5.  **Share the Public URL**
+    Ngrok will provide a public URL that looks like `https://<random_id>.ngrok-free.app`.
+    This is your public access link. You can now share this URL with anyone
+    to allow them to interact with your live application. The tunnel will remain active
+    as long as both the Ngrok process and the Streamlit app are running.
